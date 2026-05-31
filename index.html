@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="48小时快速建站服务，适合个人创业者、小微企业、服务型商家、工作室和自由职业者。" />
+  <meta name="keywords" content="快速建站, 企业官网, 48小时建站, 中文网站, 需求提交" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>48小时，拥有属于你自己的网站</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --primary:#2563eb;
+      --primary-dark:#1d4ed8;
+      --accent:#f59e0b;
+      --success:#16a34a;
+      --warning:#f97316;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:20px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(245,158,11,.08), transparent 25%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(14px);
+      background:rgba(248,250,252,.85);
+      border-bottom:1px solid rgba(226,232,240,.8);
+    }
+    .nav-inner{
+      height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+    .brand-badge{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),#7c3aed);
+      display:grid;place-items:center;color:#fff;font-weight:900;
+      box-shadow:0 10px 20px rgba(37,99,235,.2);
+    }
+    .nav-links{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:14px}
+    .nav-links a:hover{color:var(--text)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid transparent;border-radius:999px;padding:12px 18px;
+      font-weight:700;transition:.2s ease;cursor:pointer;white-space:nowrap;
+    }
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.2)}
+    .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .btn-ghost{background:#fff;border-color:var(--line);color:var(--text)}
+    .btn-ghost:hover{border-color:#cbd5e1}
+    .hero{padding:70px 0 34px}
+    .grid-hero{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:rgba(22,163,74,.1);
+      color:var(--success);font-weight:700;font-size:13px;margin-bottom:18px
+    }
+    .hero h1{
+      font-size:clamp(36px,5vw,62px);line-height:1.06;margin:0 0 16px;font-weight:900;
+      letter-spacing:-.03em;
+    }
+    .hero p{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:560px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+    .hero-points{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{
+      padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(255,255,255,.82);color:#0f172a;font-size:14px;font-weight:600;
+    }
+    .mockup{
+      background:linear-gradient(180deg,#0f172a,#111827);
+      border-radius:28px;padding:16px;box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;
+    }
+    .mockup::before{
+      content:"";position:absolute;inset:auto -20% -30% auto;width:260px;height:260px;
+      background:radial-gradient(circle, rgba(59,130,246,.25), transparent 70%);
+    }
+    .mock-card{
+      background:#0b1220;border:1px solid rgba(148,163,184,.18);border-radius:22px;
+      padding:14px;margin-bottom:14px;color:#e2e8f0
+    }
+    .mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .dots{display:flex;gap:6px}
+    .dots span{width:10px;height:10px;border-radius:999px;background:#334155}
+    .mock-tag{
+      display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(22,163,74,.15);
+      color:#86efac;font-weight:700;font-size:12px
+    }
+    .mock-layout{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:stretch
+    }
+    .mock-panel{
+      background:linear-gradient(180deg, rgba(37,99,235,.18), rgba(255,255,255,.04));
+      border:1px solid rgba(96,165,250,.18);border-radius:18px;padding:14px;min-height:180px
+    }
+    .mock-phone{
+      background:#111827;border:1px solid rgba(148,163,184,.18);border-radius:22px;padding:10px
+    }
+    .phone-screen{
+      background:linear-gradient(180deg,#fff,#eff6ff);border-radius:16px;padding:12px;min-height:230px;color:#0f172a
+    }
+    .mini-bar{height:10px;border-radius:999px;background:#dbeafe;margin-bottom:8px}
+    .mini-btn{height:34px;border-radius:12px;background:var(--primary);margin-top:12px}
+    section{padding:72px 0}
+    .section-title{font-size:clamp(28px,3vw,40px);margin:0 0 12px;line-height:1.15}
+    .section-sub{color:var(--muted);margin:0 0 28px;max-width:720px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:var(--radius);
+      padding:22px;box-shadow:0 6px 18px rgba(15,23,42,.04)
+    }
+    .card h3{margin:0 0 10px;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .icon{
+      width:44px;height:44px;border-radius:14px;margin-bottom:14px;
+      background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(124,58,237,.12));
+      display:grid;place-items:center;font-size:20px
+    }
+    .services,.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .service-card,.case-card{
+      background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)
+    }
+    .service-card h3,.case-card h3{margin:0 0 8px}
+    .service-card ul,.package ul,.faq-item ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .package{
+      background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column
+    }
+    .package.featured{
+      border-color:rgba(37,99,235,.35);
+      box-shadow:0 18px 40px rgba(37,99,235,.12);
+      transform:translateY(-4px)
+    }
+    .price{font-size:30px;font-weight:900;margin:10px 0 10px}
+    .badge{
+      display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;
+      background:rgba(245,158,11,.12);color:#b45309;font-size:12px;font-weight:700
+    }
+    .package .btn{margin-top:auto}
+    .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .step{
+      background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;position:relative
+    }
+    .step-num{
+      width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+      background:var(--primary);color:#fff;font-weight:800;margin-bottom:12px
+    }
+    .form-wrap{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start
+    }
+    form{
+      background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)
+    }
+    .field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    label{font-size:14px;font-weight:700}
+    input,select,textarea{
+      width:100%;padding:13px 14px;border:1px solid #dbe3ee;border-radius:14px;
+      font:inherit;background:#fff;outline:none;transition:.2s ease
+    }
+    input:focus,select:focus,textarea:focus{border-color:rgba(37,99,235,.6);box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+    textarea{min-height:132px;resize:vertical}
+    .help{font-size:12px;color:var(--muted)}
+    .inline-row{display:flex;gap:10px;align-items:flex-start}
+    .inline-row input{flex:1}
+    .inline-row .btn{flex:0 0 auto;padding:13px 16px;border-radius:14px}
+    .referral-status{
+      margin-top:8px;font-size:12px;font-weight:700;min-height:18px
+    }
+    .referral-status.success{color:var(--success)}
+    .referral-status.error{color:var(--warning)}
+    .aside{
+      background:linear-gradient(180deg,#0f172a,#111827);
+      color:#e2e8f0;border-radius:26px;padding:24px;box-shadow:var(--shadow);
+      position:sticky;top:92px
+    }
+    .aside .pill{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:#e2e8f0}
+    .referral-box{
+      margin-top:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .footer-cta{
+      background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:30px;padding:34px;
+      box-shadow:0 24px 50px rgba(15,23,42,.18)
+    }
+    .footer-cta p{color:rgba(255,255,255,.8)}
+    .footer{
+      padding:22px 0 36px;color:var(--muted);font-size:14px
+    }
+    .mobile-bar{
+      display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+      padding:12px 16px;
+    }
+    .mobile-bar .btn{width:100%}
+    .menu-btn{display:none}
+    @media (max-width: 1024px){
+      .grid-hero,.form-wrap{grid-template-columns:1fr}
+      .cards,.services,.cases,.pricing,.timeline{grid-template-columns:repeat(2,1fr)}
+      .faq{grid-template-columns:1fr}
+      .aside{position:static}
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width: 640px){
+      .hero{padding-top:36px}
+      .cards,.services,.cases,.pricing,.timeline,.field-grid{grid-template-columns:1fr}
+      .hero-actions,.nav-actions{width:100%}
+      .nav-inner{height:auto;padding:14px 0;flex-wrap:wrap}
+      .brand{width:100%;justify-content:space-between}
+      .nav-actions{justify-content:space-between;width:100%}
+      section{padding:54px 0}
+      .mobile-bar{display:block}
+      body{padding-bottom:76px}
+      .hero p{font-size:16px}
+      .inline-row{flex-direction:column}
+      .inline-row .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-badge">48</div>
+          <div>48H Web Studio</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#home">首页</a>
+          <a href="#packages">套餐价格</a>
+          <a href="#cases">案例展示</a>
+          <a href="#process">交付流程</a>
+          <a href="#form">提交需求</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-ghost menu-btn" href="#form">立即咨询</a>
+          <a class="btn btn-primary" href="#form">立即提交需求</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="grid-hero">
+          <div>
+            <div class="eyebrow">⚡ 48小时极速交付 · 适合中文大陆用户</div>
+            <h1>48小时，拥有属于你自己的网站</h1>
+            <p>无需懂技术，无需组建团队。我们帮你完成从需求整理、页面设计、网站开发到部署上线的全过程。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#form">立即提交需求</a>
+              <a class="btn btn-ghost" href="#packages">查看套餐价格</a>
+            </div>
+            <div class="hero-points">
+              <span class="pill">手机 / 电脑自适应</span>
+              <span class="pill">支持表单收集线索</span>
+              <span class="pill">可绑定独立域名</span>
+              <span class="pill">后续可升级系统模块</span>
+            </div>
+          </div>
+
+          <div class="mockup" aria-label="网站预览示意图">
+            <div class="mock-card">
+              <div class="mock-top">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <div class="mock-tag">48H Online</div>
+              </div>
+              <div class="mock-layout">
+                <div class="mock-panel">
+                  <div style="font-size:12px;color:#93c5fd;margin-bottom:8px;">桌面端网站预览</div>
+                  <div style="font-size:24px;font-weight:800;line-height:1.2;margin-bottom:10px;">简洁 · 科技感 · 高信任感</div>
+                  <div style="color:#cbd5e1;font-size:14px;">适合个人品牌、小微企业、工作室、门店、课程咨询、产品展示和活动报名。</div>
+                  <div class="mini-btn"></div>
+                </div>
+                <div class="mock-phone">
+                  <div class="phone-screen">
+                    <div class="mini-bar" style="width:80%"></div>
+                    <div class="mini-bar" style="width:65%"></div>
+                    <div class="mini-bar" style="width:90%"></div>
+                    <div class="mini-bar" style="width:55%"></div>
+                    <div class="mini-btn"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-card" style="margin-bottom:0">
+              <div class="mock-tag">表单提交成功提示</div>
+              <div style="margin-top:10px;color:#e2e8f0">“你的需求已提交，我们会根据项目复杂度尽快给出初步方案和报价。”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">你可能不是缺网站，而是缺一个能快速上线的解决方案</h2>
+        <p class="section-sub">针对个人创业者、小微企业、服务型商家、工作室和自由职业者，我们把建站过程压缩成更容易理解、更容易推进的一条路径。</p>
+        <div class="cards">
+          <div class="card">
+            <div class="icon">💸</div>
+            <h3>找外包太贵</h3>
+            <p>传统建站报价不透明，周期长，沟通成本高，容易反复拉扯。</p>
+          </div>
+          <div class="card">
+            <div class="icon">⏳</div>
+            <h3>自己做太慢</h3>
+            <p>从设计、文案、部署到上线，每一步都可能卡住，最后迟迟无法发布。</p>
+          </div>
+          <div class="card">
+            <div class="icon">🚀</div>
+            <h3>业务等不起</h3>
+            <p>活动推广、个人品牌、公司展示、客户留资，都需要尽快上线见效。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">我们帮你从 0 到 1 快速上线网站</h2>
+        <p class="section-sub">先把最关键的页面做出来，再根据业务增长持续扩展，是更适合中小项目的方式。</p>
+        <div class="services">
+          <div class="service-card">
+            <h3>48小时极速建站</h3>
+            <p>适合活动页、个人主页、品牌展示页、服务介绍页。</p>
+          </div>
+          <div class="service-card">
+            <h3>企业官网搭建</h3>
+            <p>适合公司介绍、产品展示、案例展示、客户留资。</p>
+          </div>
+          <div class="service-card">
+            <h3>表单与资料收集</h3>
+            <p>支持客户在线提交需求、联系方式、文件资料。</p>
+          </div>
+          <div class="service-card">
+            <h3>后续功能扩展</h3>
+            <p>未来可升级会员系统、预约系统、后台管理、Web App、App 模块。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <h2 class="section-title">根据你的阶段，选择合适的建站方案</h2>
+        <p class="section-sub">价格透明、套餐清晰，方便你快速判断当前最合适的起步方式。</p>
+        <div class="pricing">
+          <div class="package">
+            <span class="badge">极速版</span>
+            <h3>个人主页 / 活动页</h3>
+            <div class="price">¥699 - ¥999</div>
+            <div>适合：个人主页、活动页面、简单品牌展示、单页介绍网站。</div>
+            <ul>
+              <li>1个单页网站</li>
+              <li>手机端适配</li>
+              <li>基础文案排版</li>
+              <li>联系方式展示</li>
+              <li>微信二维码展示</li>
+              <li>基础上线部署</li>
+            </ul>
+            <p><strong>交付周期：</strong>48小时内</p>
+            <a class="btn btn-ghost" href="#form">选择极速版</a>
+          </div>
+
+          <div class="package featured">
+            <span class="badge">推荐</span>
+            <h3>Basic 品牌展示站</h3>
+            <div class="price">¥1998 - ¥2998</div>
+            <div>适合：个人品牌、工作室、门店、服务型商家。</div>
+            <ul>
+              <li>3-5个页面</li>
+              <li>首页 / 关于 / 服务 / 案例 / 联系</li>
+              <li>响应式设计</li>
+              <li>联系表单</li>
+              <li>域名绑定协助</li>
+              <li>基础 SEO 设置</li>
+            </ul>
+            <p><strong>交付周期：</strong>3-5天</p>
+            <a class="btn btn-primary" href="#form">选择 Basic</a>
+          </div>
+
+          <div class="package">
+            <span class="badge">企业版</span>
+            <h3>Pro 企业官网</h3>
+            <div class="price">¥5999 - ¥8998</div>
+            <div>适合：小微企业、工厂、教育培训、咨询公司、外贸展示。</div>
+            <ul>
+              <li>5-10个页面</li>
+              <li>产品或服务展示</li>
+              <li>新闻 / 博客模块</li>
+              <li>客户留资表单</li>
+              <li>后台内容管理</li>
+              <li>基础数据统计</li>
+            </ul>
+            <p><strong>交付周期：</strong>7-10天</p>
+            <a class="btn btn-ghost" href="#form">选择 Pro</a>
+          </div>
+
+          <div class="package">
+            <span class="badge">预留升级</span>
+            <h3>Premium 业务系统</h3>
+            <div class="price">¥15000 起</div>
+            <div>适合：创业项目、会员系统、预约系统、Web App MVP。</div>
+            <ul>
+              <li>登录 / 注册</li>
+              <li>用户中心</li>
+              <li>数据库</li>
+              <li>管理后台</li>
+              <li>支付接口预留</li>
+              <li>API / App 模块预留</li>
+            </ul>
+            <p><strong>交付周期：</strong>按需求评估</p>
+            <a class="btn btn-ghost" href="#form">咨询 Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <h2 class="section-title">只需要 5 步，你的网站就可以上线</h2>
+        <p class="section-sub">流程设计得越简单，越容易让客户快速提交需求并推进合作。</p>
+        <div class="timeline">
+          <div class="step"><div class="step-num">1</div><h3>提交需求</h3><p>填写项目类型、预算、参考网站、上线时间。</p></div>
+          <div class="step"><div class="step-num">2</div><h3>上传资料</h3><p>上传 Logo、图片、文案、产品资料、PDF、Word 或 PPT。</p></div>
+          <div class="step"><div class="step-num">3</div><h3>确认方案</h3><p>我们根据你的需求给出初步方案、报价和交付周期。</p></div>
+          <div class="step"><div class="step-num">4</div><h3>支付首付</h3><p>确认合作后支付首付，开始设计与开发。</p></div>
+          <div class="step"><div class="step-num">5</div><h3>部署上线</h3><p>完成测试后部署上线，并交付网站访问地址。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <h2 class="section-title">适合快速上线的项目类型</h2>
+        <p class="section-sub">前期没有真实案例也没关系，可以先用“示例项目”，后续再替换成真实客户案例。</p>
+        <div class="cases">
+          <div class="case-card"><h3>个人品牌主页</h3><p>用于展示个人介绍、服务内容、联系方式。</p></div>
+          <div class="case-card"><h3>企业展示官网</h3><p>用于公司介绍、产品展示、客户留资。</p></div>
+          <div class="case-card"><h3>活动报名页</h3><p>用于课程报名、活动预约、咨询收集。</p></div>
+          <div class="case-card"><h3>产品展示页</h3><p>用于展示产品卖点、参数、图片和询盘表单。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">比传统外包更快，比模板网站更灵活</h2>
+        <p class="section-sub">核心不是做一个“看起来像网站”的东西，而是做一个真正能帮助业务获得询盘的页面。</p>
+        <div class="cards">
+          <div class="card">
+            <div class="icon">⚡</div>
+            <h3>快速交付</h3>
+            <p>最快48小时上线，适合急需展示和获客的项目。</p>
+          </div>
+          <div class="card">
+            <div class="icon">📦</div>
+            <h3>价格透明</h3>
+            <p>套餐式报价，减少反复沟通和不确定成本。</p>
+          </div>
+          <div class="card">
+            <div class="icon">📈</div>
+            <h3>可持续升级</h3>
+            <p>先上线基础版本，后续逐步升级官网、后台系统、Web App 或 App 模块。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="form">
+      <div class="container">
+        <h2 class="section-title">提交你的需求，获取初步报价</h2>
+        <p class="section-sub">表单字段尽量完整一些，方便我们快速判断项目复杂度、报价范围和交付周期。</p>
+        <div class="form-wrap">
+          <form id="requestForm">
+            <div class="field-grid">
+              <div class="field"><label>姓名</label><input type="text" name="name" placeholder="请输入姓名" required></div>
+              <div class="field"><label>微信号</label><input type="text" name="wechat" placeholder="请输入微信号" required></div>
+              <div class="field"><label>手机号</label><input type="tel" name="phone" placeholder="请输入手机号" required></div>
+              <div class="field"><label>公司名称</label><input type="text" name="company" placeholder="请输入公司名称"></div>
+              <div class="field"><label>所属行业</label><input type="text" name="industry" placeholder="例如：旅游 / 教育 / 餐饮"></div>
+
+              <div class="field">
+                <label>推荐码 / 邀请码（选填）</label>
+                <div class="inline-row">
+                  <input id="referralCode" type="text" name="referralCode" placeholder="如有推荐人，请填写推荐码" />
+                  <button class="btn btn-ghost" type="button" id="verifyReferralBtn">验证推荐码</button>
+                </div>
+                <div class="help">填写有效推荐码，可获得项目折扣；推荐人也可获得相应佣金。</div>
+                <div class="referral-status" id="referralStatus"></div>
+              </div>
+
+              <div class="field"><label>项目类型</label>
+                <select name="projectType" required>
+                  <option value="">请选择</option>
+                  <option>48小时极速建站</option>
+                  <option>品牌展示站</option>
+                  <option>企业官网</option>
+                  <option>产品展示站</option>
+                  <option>活动报名页</option>
+                  <option>预约系统</option>
+                  <option>会员系统</option>
+                  <option>Web App</option>
+                  <option>App模块，暂未开放</option>
+                </select>
+              </div>
+
+              <div class="field"><label>预算范围</label>
+                <select name="budget" required>
+                  <option value="">请选择</option>
+                  <option>¥1000以内</option>
+                  <option>¥1000 - ¥3000</option>
+                  <option>¥3000 - ¥10000</option>
+                  <option>¥10000以上</option>
+                </select>
+              </div>
+
+              <div class="field"><label>上线时间</label>
+                <select name="deadline" required>
+                  <option value="">请选择</option>
+                  <option>48小时内</option>
+                  <option>3-5天</option>
+                  <option>7-10天</option>
+                  <option>1个月内</option>
+                  <option>不确定</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>需求描述</label>
+              <textarea name="description" placeholder="请简单描述你想做的网站，包括业务类型、目标用户、参考网站、需要展示的内容等。" required></textarea>
+            </div>
+
+            <div class="field">
+              <label>文件上传</label>
+              <input type="file" name="files" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.ppt,.pptx,.zip" />
+              <div class="help">支持上传 Logo、产品图片、公司介绍、Word 文档、PDF、PPT、参考截图等。</div>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;padding:14px 18px;font-size:16px;">提交需求，获取报价</button>
+            <p class="help" id="formMsg" style="margin-top:12px;">你的需求已提交，我们会根据项目复杂度尽快给出初步方案和报价。</p>
+          </form>
+
+          <aside class="aside">
+            <span class="pill">适合个人品牌 / 小微企业 / 工作室 / 门店</span>
+            <h3 style="margin:14px 0 10px;font-size:28px;">让客户更快理解你的服务价值</h3>
+            <p style="color:rgba(226,232,240,.78);margin:0 0 18px;">首页先解决“你是谁、能做什么、多少钱、多久能交付、怎么联系你”这五个问题，转化会更顺畅。</p>
+
+            <div class="referral-box">
+              <h3 style="margin:0 0 10px;font-size:18px;color:#fff;">推荐奖励计划</h3>
+              <p style="margin:0;color:rgba(226,232,240,.78);font-size:14px;">
+                如果你是老客户、合作伙伴或推荐人，可以使用专属推荐码邀请朋友提交项目。
+                客户填写有效推荐码后，可获得对应项目优惠；推荐人将在项目成交并完成首付款后获得佣金奖励。
+              </p>
+              <p style="margin:10px 0 0;color:rgba(226,232,240,.65);font-size:12px;">
+                注意：推荐奖励以最终成交金额为准；不同推荐码对应的优惠和佣金规则可能不同。
+              </p>
+            </div>
+
+            <div style="display:grid;gap:12px;margin-top:16px">
+              <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:#fff">
+                <strong>重点提示</strong>
+                <div style="color:rgba(226,232,240,.78);margin-top:6px">App 模块仅作为未来预留，不作为当前主推服务。</div>
+              </div>
+              <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:#fff">
+                <strong>交付原则</strong>
+                <div style="color:rgba(226,232,240,.78);margin-top:6px">先把网站上线，再根据业务增长迭代官网、系统和应用。</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">常见问题</h2>
+        <p class="section-sub">把客户最关心的问题提前讲清楚，可以减少沟通成本并增强信任感。</p>
+        <div class="faq">
+          <div class="faq-item"><h3>Q1：真的可以48小时上线吗？</h3><p>可以，但仅限极速版单页网站，并且需要你提供基础资料，例如 Logo、联系方式、业务介绍和图片素材。</p></div>
+          <div class="faq-item"><h3>Q2：我没有文案怎么办？</h3><p>可以协助整理基础文案，但深度品牌策划和商业文案需要单独报价。</p></div>
+          <div class="faq-item"><h3>Q3：可以帮我买域名和服务器吗？</h3><p>可以提供购买建议和绑定协助，费用由客户自行支付。</p></div>
+          <div class="faq-item"><h3>Q4：网站做好后归我吗？</h3><p>网站交付后，网站内容和访问权限归客户所有。</p></div>
+          <div class="faq-item"><h3>Q5：后期可以修改吗？</h3><p>可以。小范围修改可按次收费，也可以选择月度维护服务。</p></div>
+          <div class="faq-item"><h3>Q6：可以开发 App 吗？</h3><p>App 模块目前作为预留服务，现阶段优先支持网站、企业官网、Web App 和业务系统。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="footer-cta">
+          <h2 class="section-title" style="color:#fff;margin-bottom:10px;">你的第一个网站，不需要等一个月</h2>
+          <p style="font-size:18px;margin-bottom:22px;">提交需求，最快48小时上线属于你自己的独立网站。</p>
+          <a class="btn btn-primary" href="#form">立即提交需求</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>首页导航：首页｜套餐价格｜案例展示｜交付流程｜提交需求｜常见问题</div>
+      <div style="margin-top:8px;">适合中文大陆用户的现代化服务型建站首页 · 可直接接入后端表单、数据库和通知系统</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary" href="#form">提交需求</a>
+  </div>
+
+  <script>
+    const mockReferralCodes = {
+      LAUNCH10: {
+        discountType: 'percent',
+        discountValue: 10,
+        referrerCommissionType: 'percent',
+        referrerCommissionValue: 10
+      },
+      FRIEND200: {
+        discountType: 'fixed',
+        discountValue: 200,
+        referrerCommissionType: 'fixed',
+        referrerCommissionValue: 200
+      },
+      PARTNER15: {
+        discountType: 'percent',
+        discountValue: 15,
+        referrerCommissionType: 'percent',
+        referrerCommissionValue: 15
+      }
+    };
+
+    const form = document.getElementById('requestForm');
+    const referralInput = document.getElementById('referralCode');
+    const verifyBtn = document.getElementById('verifyReferralBtn');
+    const referralStatus = document.getElementById('referralStatus');
+    const formMsg = document.getElementById('formMsg');
+
+    let referralState = {
+      referralValid: false,
+      discountType: '',
+      discountValue: '',
+      referrerCommissionType: '',
+      referrerCommissionValue: ''
+    };
+
+    function renderReferralStatus(type, text) {
+      referralStatus.className = 'referral-status' + (type ? ' ' + type : '');
+      referralStatus.textContent = text || '';
+    }
+
+    function verifyReferralCode() {
+      const code = referralInput.value.trim().toUpperCase();
+      if (!code) {
+        referralState = {
+          referralValid: false,
+          discountType: '',
+          discountValue: '',
+          referrerCommissionType: '',
+          referrerCommissionValue: ''
+        };
+        renderReferralStatus('', '');
+        return;
+      }
+
+      const info = mockReferralCodes[code];
+      if (info) {
+        referralState = {
+          referralValid: true,
+          discountType: info.discountType,
+          discountValue: info.discountValue,
+          referrerCommissionType: info.referrerCommissionType,
+          referrerCommissionValue: info.referrerCommissionValue
+        };
+
+        const discountText = info.discountType === 'percent'
+          ? `客户享受 ${info.discountValue}% 折扣`
+          : `客户立减 ¥${info.discountValue}`;
+
+        const commissionText = info.referrerCommissionType === 'percent'
+          ? `推荐人佣金 ${info.referrerCommissionValue}%`
+          : `推荐人佣金 ¥${info.referrerCommissionValue}`;
+
+        renderReferralStatus(
+          'success',
+          `推荐码已验证：${discountText}，${commissionText}。推荐人将在项目成交后获得佣金。`
+        );
+      } else {
+        referralState = {
+          referralValid: false,
+          discountType: '',
+          discountValue: '',
+          referrerCommissionType: '',
+          referrerCommissionValue: ''
+        };
+        renderReferralStatus('error', '推荐码无效，请检查后重新输入；也可以不填写推荐码继续提交。');
+      }
+    }
+
+    verifyBtn.addEventListener('click', verifyReferralCode);
+
+    referralInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (!val) {
+        referralState = {
+          referralValid: false,
+          discountType: '',
+          discountValue: '',
+          referrerCommissionType: '',
+          referrerCommissionValue: ''
+        };
+        renderReferralStatus('', '');
+      }
+    });
+
+    referralInput.addEventListener('blur', function() {
+      if (this.value.trim()) verifyReferralCode();
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if (referralInput.value.trim() && !referralState.referralValid) {
+        verifyReferralCode();
+      }
+
+      const formDataObj = new FormData(this);
+      const fileInput = this.querySelector('input[type="file"][name="files"]');
+      const files = fileInput && fileInput.files ? Array.from(fileInput.files).map(file => file.name) : [];
+
+      const formData = {
+        name: formDataObj.get('name') || '',
+        wechat: formDataObj.get('wechat') || '',
+        phone: formDataObj.get('phone') || '',
+        company: formDataObj.get('company') || '',
+        industry: formDataObj.get('industry') || '',
+        projectType: formDataObj.get('projectType') || '',
+        budget: formDataObj.get('budget') || '',
+        deadline: formDataObj.get('deadline') || '',
+        description: formDataObj.get('description') || '',
+        files,
+        referralCode: (formDataObj.get('referralCode') || '').trim(),
+        referralValid: referralState.referralValid,
+        discountType: referralState.discountType,
+        discountValue: referralState.discountValue,
+        referrerCommissionType: referralState.referrerCommissionType,
+        referrerCommissionValue: referralState.referrerCommissionValue,
+        // 后端数据库预留字段：
+        // recommended_by
+        // referral_code
+        // referral_discount_type
+        // referral_discount_value
+        // referrer_commission_type
+        // referrer_commission_value
+        // referral_status: pending | validated | converted | paid
+        referral_status: referralState.referralValid ? 'validated' : 'pending'
+      };
+
+      console.log('提交表单数据：', formData);
+
+      formMsg.textContent = '你的需求已提交，我们会根据项目复杂度尽快给出初步方案和报价。';
+      formMsg.style.color = '#16a34a';
+
+      this.reset();
+      referralState = {
+        referralValid: false,
+        discountType: '',
+        discountValue: '',
+        referrerCommissionType: '',
+        referrerCommissionValue: ''
+      };
+      renderReferralStatus('', '');
+    });
+  </script>
+</body>
+</html>
