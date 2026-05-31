@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Launch48 - 48小时让客户找到你。为创业者、小微企业和服务型商家快速搭建专业官网，让业务更容易被看见、被信任、被咨询。" />
+  <meta name="description" content="Launch48 | 48小时让客户找到你。为创业者、小微企业和服务型商家快速搭建专业官网，让业务更容易被看见、被信任、被咨询。" />
   <meta name="theme-color" content="#050816" />
   <title>Launch48 | Digital Launch Studio</title>
   <style>
@@ -12,9 +12,9 @@
       --bg2:#070A12;
       --bg3:#0B1020;
       --surface:#F8FAFC;
-      --card:rgba(255,255,255,.86);
-      --card2:rgba(255,255,255,.06);
-      --line:rgba(148,163,184,.18);
+      --card:rgba(255,255,255,.88);
+      --card-dark:rgba(255,255,255,.06);
+      --line:rgba(148,163,184,.16);
       --text:#0F172A;
       --muted:#64748B;
       --white:#FFFFFF;
@@ -25,7 +25,7 @@
       --green:#16A34A;
       --orange:#F97316;
       --shadow:0 24px 60px rgba(2,6,23,.18);
-      --shadow-soft:0 14px 40px rgba(2,6,23,.10);
+      --shadow-soft:0 16px 40px rgba(2,6,23,.10);
       --radius:24px;
       --radius-lg:32px;
       --max:1240px;
@@ -144,6 +144,21 @@
       color:rgba(226,232,240,.82);font-size:18px
     }
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+    .hero-kpis{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin-bottom:18px
+    }
+    .kpi{
+      padding:16px 14px;border-radius:18px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(14px);
+      min-height:92px;
+      display:flex;flex-direction:column;justify-content:space-between
+    }
+    .kpi strong{
+      font-size:28px;line-height:1;font-weight:900;color:#fff;letter-spacing:-.04em
+    }
+    .kpi span{font-size:13px;color:rgba(226,232,240,.74);font-weight:700}
     .hero-points{
       display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px
     }
@@ -192,7 +207,7 @@
       display:grid;grid-template-columns:1.25fr .75fr;gap:14px;position:relative;z-index:1
     }
     .dash-card{
-      min-height:260px;border-radius:26px;padding:18px;
+      min-height:280px;border-radius:26px;padding:18px;
       background:linear-gradient(180deg, rgba(15,23,42,.92), rgba(2,6,23,.88));
       border:1px solid rgba(255,255,255,.08);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
@@ -218,7 +233,7 @@
       border-radius:26px;padding:16px;
       background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.18);
       color:var(--text);box-shadow:0 18px 38px rgba(15,23,42,.15);
-      display:flex;flex-direction:column;justify-content:space-between;min-height:260px
+      display:flex;flex-direction:column;justify-content:space-between;min-height:280px
     }
     .lead-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .lead-head strong{font-size:14px;letter-spacing:.02em}
@@ -257,7 +272,7 @@
     .trust-item p{margin:0;color:var(--muted);font-size:14px}
     .pricing-section{background:linear-gradient(180deg,#F8FAFC,#EEF2FF 100%)}
     .pricing-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;align-items:stretch
     }
     .price-card{
       background:rgba(255,255,255,.88);
@@ -291,7 +306,16 @@
     }
     .list li{padding-left:2px}
     .price-meta{margin-top:12px;color:var(--muted);font-size:14px;font-weight:700}
-    .price-card .btn{margin-top:auto;margin-top:18px}
+    .plan-btn{
+      width:100%;
+      margin-top:auto;
+      justify-content:center;
+      color:#fff;
+      background:#0F172A;
+      border-color:#0F172A;
+      box-shadow:none
+    }
+    .plan-btn:hover{background:#111827}
     .audience-grid,.case-grid,.reason-grid,.faq-grid{
       display:grid;grid-template-columns:repeat(4,1fr);gap:16px
     }
@@ -302,8 +326,59 @@
     .panel h3{margin:0 0 8px;font-size:18px}
     .panel p{margin:0;color:var(--muted)}
     .case-panel{
-      padding:22px;min-height:168px;
+      padding:16px;min-height:320px;
       background:linear-gradient(180deg,#fff, #F8FAFC)
+    }
+    .case-media{
+      height:220px;border-radius:18px;overflow:hidden;margin-bottom:14px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(59,130,246,.44), transparent 26%),
+        radial-gradient(circle at 84% 20%, rgba(139,92,246,.34), transparent 24%),
+        radial-gradient(circle at 50% 105%, rgba(34,211,238,.28), transparent 32%),
+        linear-gradient(135deg, #0B1020 0%, #111827 40%, #1F2937 100%);
+      border:1px solid rgba(15,23,42,.08);
+      position:relative;
+      overflow:hidden
+    }
+    .case-media::before{
+      content:"";position:absolute;inset:18px 16px 74px;
+      border-radius:16px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter:blur(12px)
+    }
+    .case-media::after{
+      content:"";position:absolute;left:18px;right:18px;bottom:18px;height:54px;border-radius:16px;
+      background:linear-gradient(135deg, rgba(59,130,246,.24), rgba(139,92,246,.18));
+      border:1px solid rgba(255,255,255,.10)
+    }
+    .case-screen{
+      position:absolute;inset:34px 30px 92px;border-radius:14px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        radial-gradient(circle at 30% 28%, rgba(255,255,255,.20), transparent 18%),
+        radial-gradient(circle at 70% 26%, rgba(34,211,238,.18), transparent 20%);
+      border:1px solid rgba(255,255,255,.12)
+    }
+    .case-phone{
+      position:absolute;right:20px;bottom:20px;width:84px;height:150px;border-radius:18px;
+      background:linear-gradient(180deg,#0F172A,#111827);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 12px 28px rgba(0,0,0,.28);
+      padding:8px
+    }
+    .case-phone-inner{
+      width:100%;height:100%;border-radius:12px;
+      background:
+        linear-gradient(180deg,#fff,#eff6ff);
+      padding:8px;display:flex;flex-direction:column;gap:6px
+    }
+    .case-phone-line{height:7px;border-radius:999px;background:#dbeafe}
+    .case-phone-line:nth-child(2){width:78%}
+    .case-phone-line:nth-child(3){width:90%}
+    .case-phone-line:nth-child(4){width:68%}
+    .case-phone-cta{
+      margin-top:auto;height:18px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--purple))
     }
     .case-top{
       display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px
@@ -312,7 +387,7 @@
       display:inline-flex;padding:7px 10px;border-radius:999px;
       background:rgba(139,92,246,.10);color:#6D28D9;font-size:12px;font-weight:900
     }
-    .case-panel h3{font-size:19px}
+    .case-panel h3{font-size:19px;margin-bottom:8px}
     .reason-grid .panel{background:linear-gradient(180deg,#fff,#F8FAFC)}
     .reason-icon{
       width:42px;height:42px;border-radius:14px;margin-bottom:12px;
@@ -459,7 +534,7 @@
       .section,.section-sm{padding:64px 0}
       .hero-inner{padding:40px 0 44px}
       .hero h1{max-width:100%}
-      .hero-points,.field-grid,.pricing-grid,.audience-grid,.case-grid,.reason-grid,.faq-grid,.trust-grid,.process-grid{grid-template-columns:1fr}
+      .hero-kpis,.hero-points,.field-grid,.pricing-grid,.audience-grid,.case-grid,.reason-grid,.faq-grid,.trust-grid,.process-grid{grid-template-columns:1fr}
       .preview-grid{grid-template-columns:1fr}
       .nav-inner{padding:14px 0;flex-wrap:wrap}
       .brand{width:100%;justify-content:space-between}
@@ -473,7 +548,29 @@
       .form-header h2{font-size:28px}
       .aside-card h3{font-size:24px}
       .price{font-size:34px}
+      .case-media{height:220px}
     }
+
+    @keyframes driftA{
+      0%,100%{transform:translate3d(0,0,0) scale(1)}
+      50%{transform:translate3d(16px,-14px,0) scale(1.04)}
+    }
+    @keyframes driftB{
+      0%,100%{transform:translate3d(0,0,0) scale(1)}
+      50%{transform:translate3d(-18px,16px,0) scale(1.06)}
+    }
+    @keyframes driftC{
+      0%,100%{transform:translate3d(0,0,0) scale(1)}
+      50%{transform:translate3d(10px,10px,0) scale(1.03)}
+    }
+    .mesh-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .mesh-shape{
+      position:absolute;border-radius:999px;filter:blur(24px);opacity:.65;mix-blend-mode:screen
+    }
+    .mesh-1{width:360px;height:360px;left:-120px;top:-70px;background:radial-gradient(circle, rgba(59,130,246,.22), transparent 68%);animation:driftA 14s ease-in-out infinite}
+    .mesh-2{width:320px;height:320px;right:-100px;top:30px;background:radial-gradient(circle, rgba(139,92,246,.20), transparent 68%);animation:driftB 16s ease-in-out infinite}
+    .mesh-3{width:280px;height:280px;left:46%;top:8%;background:radial-gradient(circle, rgba(34,211,238,.12), transparent 70%);animation:driftC 18s ease-in-out infinite}
+    .mesh-4{width:220px;height:220px;right:16%;bottom:6%;background:radial-gradient(circle, rgba(245,196,81,.10), transparent 70%);animation:driftA 20s ease-in-out infinite}
   </style>
 </head>
 <body>
@@ -505,6 +602,12 @@
 
   <main id="home">
     <section class="hero">
+      <div class="mesh-layer" aria-hidden="true">
+        <div class="mesh-shape mesh-1"></div>
+        <div class="mesh-shape mesh-2"></div>
+        <div class="mesh-shape mesh-3"></div>
+        <div class="mesh-shape mesh-4"></div>
+      </div>
       <div class="container hero-inner">
         <div class="hero-grid">
           <div>
@@ -515,12 +618,16 @@
               <a class="btn btn-primary" href="#form">提交项目需求</a>
               <a class="btn btn-secondary" href="#pricing">查看服务方案</a>
             </div>
+            <div class="hero-kpis">
+              <div class="kpi"><strong>48h</strong><span>最快上线</span></div>
+              <div class="kpi"><strong>100%</strong><span>响应式适配</span></div>
+              <div class="kpi"><strong>∞</strong><span>可持续升级</span></div>
+            </div>
             <div class="hero-points">
-              <div class="point">最快48小时上线</div>
               <div class="point">固定价格，无隐藏费用</div>
-              <div class="point">手机 / 电脑全面适配</div>
               <div class="point">支持表单收集客户线索</div>
               <div class="point">后续可升级官网、系统、Web App 或 App 模块</div>
+              <div class="point">手机 / 电脑全面适配</div>
             </div>
             <div class="anchor-row">
               <span class="anchor">Professional</span>
@@ -536,7 +643,7 @@
               <div class="glass-badge">48H Launch</div>
             </div>
             <div class="preview-grid">
-              <div class="dash-card">
+              <div class="dash-card" id="heroDash">
                 <div class="dash-label">Website Preview</div>
                 <div class="dash-title">Launch48 Studio Dashboard</div>
                 <div class="dash-sub">深色玻璃拟态界面，展示服务、线索与转化能力，适合品牌门面和咨询获客。</div>
@@ -631,11 +738,11 @@
               <li>基础上线部署</li>
             </ul>
             <div class="price-meta">交付周期：48小时内</div>
-            <a class="btn btn-light" href="#form">选择 Launch 48</a>
+            <a class="btn plan-btn" href="#form">选择 Launch 48</a>
           </article>
 
           <article class="price-card featured">
-            <span class="price-tag">推荐方案</span>
+            <span class="price-tag">Most Popular</span>
             <div class="price-name">Business</div>
             <div class="price-sub">标准企业官网</div>
             <div class="price">¥3999</div>
@@ -658,7 +765,7 @@
               <li>基础数据统计预留</li>
             </ul>
             <div class="price-meta">交付周期：3-5天</div>
-            <a class="btn btn-primary" href="#form">选择 Business</a>
+            <a class="btn plan-btn" href="#form">选择 Business</a>
           </article>
 
           <article class="price-card">
@@ -686,7 +793,7 @@
               <li>自动化表单预留</li>
             </ul>
             <div class="price-meta">交付周期：7-10天</div>
-            <a class="btn btn-light" href="#form">选择 Growth</a>
+            <a class="btn plan-btn" href="#form">选择 Growth</a>
           </article>
 
           <article class="price-card">
@@ -714,7 +821,7 @@
               <li>App模块预留</li>
             </ul>
             <div class="price-meta">交付周期：按需求评估</div>
-            <a class="btn btn-light" href="#form">咨询 Custom</a>
+            <a class="btn plan-btn" href="#form">咨询 Custom</a>
           </article>
         </div>
       </div>
@@ -736,27 +843,87 @@
     <section class="section" id="cases">
       <div class="container">
         <h2 class="section-title">示例项目 / 案例展示</h2>
-        <p class="section-sub">前期可用示例项目，后续再替换为真实案例，保证页面始终保持专业感。</p>
+        <p class="section-sub">请不要使用纯文字案例卡片。每个案例都以高保真 Mockup 形式呈现，强化视觉信任。</p>
         <div class="case-grid" style="margin-top:26px">
           <div class="panel case-panel">
-            <div class="case-top"><span class="case-chip">示例项目</span></div>
-            <h3>品牌主页</h3>
-            <p>适合展示个人介绍、服务能力和联系方式，提升第一印象。</p>
+            <div class="case-media">
+              <div class="case-screen"></div>
+              <div class="case-phone">
+                <div class="case-phone-inner">
+                  <div class="case-phone-line" style="width:72%"></div>
+                  <div class="case-phone-line"></div>
+                  <div class="case-phone-line"></div>
+                  <div class="case-phone-line" style="width:84%"></div>
+                  <div class="case-phone-cta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-top"><span class="case-chip">Personal Brand Website</span></div>
+            <h3>深色科技风个人品牌主页</h3>
+            <p>突出个人介绍、服务能力与联系方式，适合建立高辨识度的个人品牌门面。</p>
           </div>
+
           <div class="panel case-panel">
-            <div class="case-top"><span class="case-chip">示例项目</span></div>
-            <h3>企业官网</h3>
-            <p>适合公司介绍、业务展示、案例沉淀和客户留资入口。</p>
+            <div class="case-media" style="background:
+              radial-gradient(circle at 16% 16%, rgba(59,130,246,.32), transparent 22%),
+              radial-gradient(circle at 84% 24%, rgba(34,211,238,.22), transparent 20%),
+              linear-gradient(135deg, #111827 0%, #1F2937 55%, #334155 100%);">
+              <div class="case-screen" style="inset:22px 20px 80px;"></div>
+              <div class="case-phone" style="right:18px;bottom:18px;width:92px;height:154px;">
+                <div class="case-phone-inner">
+                  <div class="case-phone-line" style="width:88%"></div>
+                  <div class="case-phone-line" style="width:70%"></div>
+                  <div class="case-phone-line" style="width:80%"></div>
+                  <div class="case-phone-line" style="width:66%"></div>
+                  <div class="case-phone-cta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-top"><span class="case-chip">Corporate Website</span></div>
+            <h3>现代企业官网</h3>
+            <p>强调品牌可信度、业务内容和咨询入口，适合企业形象与获客双目标。</p>
           </div>
+
           <div class="panel case-panel">
-            <div class="case-top"><span class="case-chip">示例项目</span></div>
-            <h3>活动落地页</h3>
-            <p>适合课程报名、活动预约、咨询收集与快速转化。</p>
+            <div class="case-media" style="background:
+              radial-gradient(circle at 20% 16%, rgba(245,196,81,.24), transparent 22%),
+              radial-gradient(circle at 78% 16%, rgba(139,92,246,.22), transparent 22%),
+              linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #0EA5E9 100%);">
+              <div class="case-screen" style="inset:24px 20px 84px;"></div>
+              <div class="case-phone" style="right:16px;bottom:16px;width:86px;height:148px;">
+                <div class="case-phone-inner">
+                  <div class="case-phone-line" style="width:76%"></div>
+                  <div class="case-phone-line" style="width:58%"></div>
+                  <div class="case-phone-line" style="width:86%"></div>
+                  <div class="case-phone-line" style="width:62%"></div>
+                  <div class="case-phone-cta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-top"><span class="case-chip">Event Landing Page</span></div>
+            <h3>活动报名页</h3>
+            <p>用于课程报名、活动预约和咨询收集，把信息传达和转化入口都放在前面。</p>
           </div>
+
           <div class="panel case-panel">
-            <div class="case-top"><span class="case-chip">示例项目</span></div>
+            <div class="case-media" style="background:
+              radial-gradient(circle at 16% 18%, rgba(34,211,238,.28), transparent 22%),
+              radial-gradient(circle at 82% 18%, rgba(245,196,81,.22), transparent 20%),
+              linear-gradient(135deg, #0B1020 0%, #111827 48%, #374151 100%);">
+              <div class="case-screen" style="inset:22px 18px 82px;"></div>
+              <div class="case-phone" style="right:18px;bottom:18px;width:88px;height:152px;">
+                <div class="case-phone-inner">
+                  <div class="case-phone-line" style="width:86%"></div>
+                  <div class="case-phone-line" style="width:62%"></div>
+                  <div class="case-phone-line" style="width:92%"></div>
+                  <div class="case-phone-line" style="width:70%"></div>
+                  <div class="case-phone-cta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-top"><span class="case-chip">Product Showcase</span></div>
             <h3>产品展示页</h3>
-            <p>适合卖点呈现、参数说明、图片展示和询盘收集。</p>
+            <p>适合卖点、参数、图片和询盘表单并列呈现，提升产品咨询效率。</p>
           </div>
         </div>
       </div>
@@ -996,6 +1163,7 @@
     const verifyBtn = document.getElementById('verifyReferralBtn');
     const referralStatus = document.getElementById('referralStatus');
     const formMsg = document.getElementById('formMsg');
+    const heroDash = document.getElementById('heroDash');
 
     let referralState = {
       referralValid: false,
@@ -1012,7 +1180,6 @@
 
     function verifyReferralCode() {
       const code = referralInput.value.trim().toUpperCase();
-
       if (!code) {
         referralState = {
           referralValid: false,
@@ -1024,7 +1191,6 @@
         setReferralMessage('', '');
         return;
       }
-
       const info = mockReferralCodes[code];
       if (info) {
         referralState = {
@@ -1120,6 +1286,21 @@
       };
       setReferralMessage('', '');
     });
+
+    const heroEffects = () => {
+      const move = (el, x, y, scale = 1) => {
+        el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      };
+      const onMove = (e) => {
+        const rect = heroDash.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        move(heroDash, px * 10, py * 12, 1.01);
+      };
+      heroDash.addEventListener('mousemove', onMove);
+      heroDash.addEventListener('mouseleave', () => move(heroDash, 0, 0, 1));
+    };
+    heroEffects();
   </script>
 </body>
 </html>
