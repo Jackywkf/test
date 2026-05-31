@@ -110,6 +110,18 @@
       color:#fff;
       overflow:hidden;
     }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(59,130,246,.22), transparent 28%),
+        radial-gradient(circle at 72% 16%, rgba(139,92,246,.20), transparent 30%),
+        radial-gradient(circle at 55% 80%, rgba(34,211,238,.12), transparent 32%);
+      filter: blur(4px);
+      opacity: .9;
+      pointer-events: none;
+    }
     .hero::after{
       content:"";position:absolute;inset:auto -15% -180px -15%;
       height:380px;border-radius:50%;
@@ -144,21 +156,34 @@
       color:rgba(226,232,240,.82);font-size:18px
     }
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-    .hero-kpis{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin-bottom:18px
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 620px;
+      margin: 4px 0 22px;
     }
-    .kpi{
-      padding:16px 14px;border-radius:18px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.08);
-      backdrop-filter:blur(14px);
-      min-height:92px;
-      display:flex;flex-direction:column;justify-content:space-between
+    .stat-item {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
     }
-    .kpi strong{
-      font-size:28px;line-height:1;font-weight:900;color:#fff;letter-spacing:-.04em
+    .stat-item strong {
+      display: block;
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -.03em;
     }
-    .kpi span{font-size:13px;color:rgba(226,232,240,.74);font-weight:700}
+    .stat-item span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(226,232,240,.72);
+      font-size: 13px;
+      font-weight: 700;
+    }
     .hero-points{
       display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px
     }
@@ -279,7 +304,9 @@
       border:1px solid rgba(148,163,184,.16);
       border-radius:28px;padding:22px;
       box-shadow:var(--shadow-soft);
-      display:flex;flex-direction:column;min-height:100%
+      display:flex;
+      flex-direction:column;
+      height:100%;
     }
     .price-card.featured{
       background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.88));
@@ -306,17 +333,22 @@
     }
     .list li{padding-left:2px}
     .price-meta{margin-top:12px;color:var(--muted);font-size:14px;font-weight:700}
-    .plan-btn{
-      width:100%;
-      margin-top:auto;
-      justify-content:center;
-      color:#fff;
-      background:#0F172A;
-      border-color:#0F172A;
-      box-shadow:none
+    .btn-plan {
+      color: #fff;
+      background: linear-gradient(135deg, #0F172A, #1E293B);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 14px 30px rgba(15,23,42,.18);
     }
-    .plan-btn:hover{background:#111827}
-    .audience-grid,.case-grid,.reason-grid,.faq-grid{
+    .btn-plan:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #111827, #334155);
+    }
+    .price-card .btn {
+      margin-top: auto;
+      width: 100%;
+      justify-content: center;
+    }
+    .audience-grid,.reason-grid,.faq-grid{
       display:grid;grid-template-columns:repeat(4,1fr);gap:16px
     }
     .panel{
@@ -325,69 +357,142 @@
     }
     .panel h3{margin:0 0 8px;font-size:18px}
     .panel p{margin:0;color:var(--muted)}
-    .case-panel{
-      padding:16px;min-height:320px;
-      background:linear-gradient(180deg,#fff, #F8FAFC)
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
-    .case-media{
-      height:220px;border-radius:18px;overflow:hidden;margin-bottom:14px;
+    .case-card {
+      background: #fff;
+      border: 1px solid rgba(148,163,184,.16);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 18px 44px rgba(15,23,42,.08);
+      overflow: hidden;
+      transition: .24s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(15,23,42,.12);
+    }
+    .case-mockup {
+      height: 220px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,.12);
+      margin-bottom: 18px;
+    }
+    .case-content {
+      padding: 0 6px 8px;
+    }
+    .case-content h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .case-content p {
+      margin: 0;
+      color: #64748B;
+      font-size: 14px;
+    }
+    .mock-window {
+      position: absolute;
+      inset: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 18px 40px rgba(15,23,42,.18);
+      overflow: hidden;
+    }
+    .mock-window-dark {
+      background: rgba(15,23,42,.88);
+    }
+    .mock-browser {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(148,163,184,.18);
+    }
+    .mock-browser span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(148,163,184,.6);
+    }
+    .mock-body {
+      padding: 14px;
+    }
+    .mock-line {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148,163,184,.35);
+      margin-bottom: 8px;
+    }
+    .mock-button {
+      width: 72px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      margin-top: 12px;
+    }
+    .mock-card-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .mock-mini-card {
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(59,130,246,.12);
+      border: 1px solid rgba(59,130,246,.16);
+    }
+    .mock-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mock-input {
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(148,163,184,.18);
+    }
+    .mock-product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mock-product {
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(59,130,246,.16), rgba(139,92,246,.14));
+    }
+    .case-brand {
       background:
-        radial-gradient(circle at 20% 15%, rgba(59,130,246,.44), transparent 26%),
-        radial-gradient(circle at 84% 20%, rgba(139,92,246,.34), transparent 24%),
-        radial-gradient(circle at 50% 105%, rgba(34,211,238,.28), transparent 32%),
-        linear-gradient(135deg, #0B1020 0%, #111827 40%, #1F2937 100%);
-      border:1px solid rgba(15,23,42,.08);
-      position:relative;
-      overflow:hidden
+        radial-gradient(circle at 20% 20%, rgba(59,130,246,.35), transparent 32%),
+        radial-gradient(circle at 80% 30%, rgba(139,92,246,.30), transparent 30%),
+        linear-gradient(135deg, #050816, #111827);
     }
-    .case-media::before{
-      content:"";position:absolute;inset:18px 16px 74px;
-      border-radius:16px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.10);
-      backdrop-filter:blur(12px)
-    }
-    .case-media::after{
-      content:"";position:absolute;left:18px;right:18px;bottom:18px;height:54px;border-radius:16px;
-      background:linear-gradient(135deg, rgba(59,130,246,.24), rgba(139,92,246,.18));
-      border:1px solid rgba(255,255,255,.10)
-    }
-    .case-screen{
-      position:absolute;inset:34px 30px 92px;border-radius:14px;
+    .case-corporate {
       background:
-        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
-        radial-gradient(circle at 30% 28%, rgba(255,255,255,.20), transparent 18%),
-        radial-gradient(circle at 70% 26%, rgba(34,211,238,.18), transparent 20%);
-      border:1px solid rgba(255,255,255,.12)
+        radial-gradient(circle at 80% 20%, rgba(34,211,238,.28), transparent 30%),
+        linear-gradient(135deg, #E0F2FE, #F8FAFC);
     }
-    .case-phone{
-      position:absolute;right:20px;bottom:20px;width:84px;height:150px;border-radius:18px;
-      background:linear-gradient(180deg,#0F172A,#111827);
-      border:1px solid rgba(255,255,255,.18);
-      box-shadow:0 12px 28px rgba(0,0,0,.28);
-      padding:8px
-    }
-    .case-phone-inner{
-      width:100%;height:100%;border-radius:12px;
+    .case-event {
       background:
-        linear-gradient(180deg,#fff,#eff6ff);
-      padding:8px;display:flex;flex-direction:column;gap:6px
+        radial-gradient(circle at 15% 20%, rgba(245,196,81,.42), transparent 28%),
+        radial-gradient(circle at 85% 30%, rgba(249,115,22,.25), transparent 30%),
+        linear-gradient(135deg, #FFF7ED, #F8FAFC);
     }
-    .case-phone-line{height:7px;border-radius:999px;background:#dbeafe}
-    .case-phone-line:nth-child(2){width:78%}
-    .case-phone-line:nth-child(3){width:90%}
-    .case-phone-line:nth-child(4){width:68%}
-    .case-phone-cta{
-      margin-top:auto;height:18px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--purple))
+    .case-product {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(139,92,246,.32), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(59,130,246,.26), transparent 30%),
+        linear-gradient(135deg, #EEF2FF, #F8FAFC);
     }
-    .case-top{
-      display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px
-    }
-    .case-chip{
-      display:inline-flex;padding:7px 10px;border-radius:999px;
-      background:rgba(139,92,246,.10);color:#6D28D9;font-size:12px;font-weight:900
-    }
-    .case-panel h3{font-size:19px;margin-bottom:8px}
     .reason-grid .panel{background:linear-gradient(180deg,#fff,#F8FAFC)}
     .reason-icon{
       width:42px;height:42px;border-radius:14px;margin-bottom:12px;
@@ -522,9 +627,37 @@
     .menu-btn{display:none}
     .soft-divider{height:1px;background:rgba(255,255,255,.08);margin:18px 0}
     .subtle{color:rgba(226,232,240,.66);font-size:13px}
+    .floating-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: .46;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 180px;
+      height: 180px;
+      left: 8%;
+      top: 18%;
+      background: rgba(59,130,246,.34);
+    }
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      right: 12%;
+      top: 20%;
+      background: rgba(139,92,246,.28);
+    }
+    .orb-3 {
+      width: 160px;
+      height: 160px;
+      right: 32%;
+      bottom: 8%;
+      background: rgba(34,211,238,.18);
+    }
     @media (max-width: 1080px){
       .hero-grid,.form-grid{grid-template-columns:1fr}
-      .pricing-grid,.audience-grid,.case-grid,.reason-grid,.faq-grid,.trust-grid{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid,.audience-grid,.reason-grid,.faq-grid,.trust-grid,.case-grid{grid-template-columns:repeat(2,1fr)}
       .process-grid{grid-template-columns:repeat(2,1fr)}
       .nav-links{display:none}
       .menu-btn{display:inline-flex}
@@ -534,7 +667,7 @@
       .section,.section-sm{padding:64px 0}
       .hero-inner{padding:40px 0 44px}
       .hero h1{max-width:100%}
-      .hero-kpis,.hero-points,.field-grid,.pricing-grid,.audience-grid,.case-grid,.reason-grid,.faq-grid,.trust-grid,.process-grid{grid-template-columns:1fr}
+      .hero-kpis,.hero-points,.field-grid,.pricing-grid,.audience-grid,.reason-grid,.faq-grid,.trust-grid,.process-grid,.case-grid{grid-template-columns:1fr}
       .preview-grid{grid-template-columns:1fr}
       .nav-inner{padding:14px 0;flex-wrap:wrap}
       .brand{width:100%;justify-content:space-between}
@@ -549,6 +682,9 @@
       .aside-card h3{font-size:24px}
       .price{font-size:34px}
       .case-media{height:220px}
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     @keyframes driftA{
@@ -608,6 +744,9 @@
         <div class="mesh-shape mesh-3"></div>
         <div class="mesh-shape mesh-4"></div>
       </div>
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
       <div class="container hero-inner">
         <div class="hero-grid">
           <div>
@@ -618,10 +757,19 @@
               <a class="btn btn-primary" href="#form">提交项目需求</a>
               <a class="btn btn-secondary" href="#pricing">查看服务方案</a>
             </div>
-            <div class="hero-kpis">
-              <div class="kpi"><strong>48h</strong><span>最快上线</span></div>
-              <div class="kpi"><strong>100%</strong><span>响应式适配</span></div>
-              <div class="kpi"><strong>∞</strong><span>可持续升级</span></div>
+            <div class="stats-row">
+              <div class="stat-item">
+                <strong>48h</strong>
+                <span>最快上线</span>
+              </div>
+              <div class="stat-item">
+                <strong>100%</strong>
+                <span>响应式适配</span>
+              </div>
+              <div class="stat-item">
+                <strong>∞</strong>
+                <span>持续升级</span>
+              </div>
             </div>
             <div class="hero-points">
               <div class="point">固定价格，无隐藏费用</div>
@@ -738,7 +886,7 @@
               <li>基础上线部署</li>
             </ul>
             <div class="price-meta">交付周期：48小时内</div>
-            <a class="btn plan-btn" href="#form">选择 Launch 48</a>
+            <a class="btn btn-plan" href="#form">选择 Launch 48</a>
           </article>
 
           <article class="price-card featured">
@@ -765,7 +913,7 @@
               <li>基础数据统计预留</li>
             </ul>
             <div class="price-meta">交付周期：3-5天</div>
-            <a class="btn plan-btn" href="#form">选择 Business</a>
+            <a class="btn btn-plan" href="#form">选择 Business</a>
           </article>
 
           <article class="price-card">
@@ -793,7 +941,7 @@
               <li>自动化表单预留</li>
             </ul>
             <div class="price-meta">交付周期：7-10天</div>
-            <a class="btn plan-btn" href="#form">选择 Growth</a>
+            <a class="btn btn-plan" href="#form">选择 Growth</a>
           </article>
 
           <article class="price-card">
@@ -821,7 +969,7 @@
               <li>App模块预留</li>
             </ul>
             <div class="price-meta">交付周期：按需求评估</div>
-            <a class="btn plan-btn" href="#form">咨询 Custom</a>
+            <a class="btn btn-plan" href="#form">咨询 Custom</a>
           </article>
         </div>
       </div>
@@ -843,88 +991,106 @@
     <section class="section" id="cases">
       <div class="container">
         <h2 class="section-title">示例项目 / 案例展示</h2>
-        <p class="section-sub">请不要使用纯文字案例卡片。每个案例都以高保真 Mockup 形式呈现，强化视觉信任。</p>
-        <div class="case-grid" style="margin-top:26px">
-          <div class="panel case-panel">
-            <div class="case-media">
-              <div class="case-screen"></div>
-              <div class="case-phone">
-                <div class="case-phone-inner">
-                  <div class="case-phone-line" style="width:72%"></div>
-                  <div class="case-phone-line"></div>
-                  <div class="case-phone-line"></div>
-                  <div class="case-phone-line" style="width:84%"></div>
-                  <div class="case-phone-cta"></div>
-                </div>
-              </div>
-            </div>
-            <div class="case-top"><span class="case-chip">Personal Brand Website</span></div>
-            <h3>深色科技风个人品牌主页</h3>
-            <p>突出个人介绍、服务能力与联系方式，适合建立高辨识度的个人品牌门面。</p>
-          </div>
+        <p class="section-sub">前期可使用模拟样板展示服务能力，后续再替换为真实客户案例，保持网站作为“门面”的专业质感。</p>
 
-          <div class="panel case-panel">
-            <div class="case-media" style="background:
-              radial-gradient(circle at 16% 16%, rgba(59,130,246,.32), transparent 22%),
-              radial-gradient(circle at 84% 24%, rgba(34,211,238,.22), transparent 20%),
-              linear-gradient(135deg, #111827 0%, #1F2937 55%, #334155 100%);">
-              <div class="case-screen" style="inset:22px 20px 80px;"></div>
-              <div class="case-phone" style="right:18px;bottom:18px;width:92px;height:154px;">
-                <div class="case-phone-inner">
-                  <div class="case-phone-line" style="width:88%"></div>
-                  <div class="case-phone-line" style="width:70%"></div>
-                  <div class="case-phone-line" style="width:80%"></div>
-                  <div class="case-phone-line" style="width:66%"></div>
-                  <div class="case-phone-cta"></div>
+        <div class="case-grid" style="margin-top:28px">
+          <article class="case-card">
+            <div class="case-mockup case-brand">
+              <div class="mock-window mock-window-dark">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-line" style="width:38%; background:rgba(34,211,238,.55);"></div>
+                  <div class="mock-line" style="width:78%; background:rgba(255,255,255,.72); height:14px;"></div>
+                  <div class="mock-line" style="width:62%; background:rgba(255,255,255,.38);"></div>
+                  <div class="mock-button"></div>
+                  <div class="mock-card-row">
+                    <div class="mock-mini-card"></div>
+                    <div class="mock-mini-card"></div>
+                    <div class="mock-mini-card"></div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="case-top"><span class="case-chip">Corporate Website</span></div>
-            <h3>现代企业官网</h3>
-            <p>强调品牌可信度、业务内容和咨询入口，适合企业形象与获客双目标。</p>
-          </div>
+            <div class="case-content">
+              <h3>个人品牌主页</h3>
+              <p>适合展示个人介绍、服务能力、作品案例和联系方式，提升第一印象。</p>
+            </div>
+          </article>
 
-          <div class="panel case-panel">
-            <div class="case-media" style="background:
-              radial-gradient(circle at 20% 16%, rgba(245,196,81,.24), transparent 22%),
-              radial-gradient(circle at 78% 16%, rgba(139,92,246,.22), transparent 22%),
-              linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #0EA5E9 100%);">
-              <div class="case-screen" style="inset:24px 20px 84px;"></div>
-              <div class="case-phone" style="right:16px;bottom:16px;width:86px;height:148px;">
-                <div class="case-phone-inner">
-                  <div class="case-phone-line" style="width:76%"></div>
-                  <div class="case-phone-line" style="width:58%"></div>
-                  <div class="case-phone-line" style="width:86%"></div>
-                  <div class="case-phone-line" style="width:62%"></div>
-                  <div class="case-phone-cta"></div>
+          <article class="case-card">
+            <div class="case-mockup case-corporate">
+              <div class="mock-window">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-line" style="width:30%; background:rgba(59,130,246,.28);"></div>
+                  <div class="mock-line" style="width:86%; height:14px; background:rgba(15,23,42,.72);"></div>
+                  <div class="mock-line" style="width:70%;"></div>
+                  <div class="mock-card-row">
+                    <div class="mock-mini-card"></div>
+                    <div class="mock-mini-card"></div>
+                    <div class="mock-mini-card"></div>
+                  </div>
+                  <div class="mock-button"></div>
                 </div>
               </div>
             </div>
-            <div class="case-top"><span class="case-chip">Event Landing Page</span></div>
-            <h3>活动报名页</h3>
-            <p>用于课程报名、活动预约和咨询收集，把信息传达和转化入口都放在前面。</p>
-          </div>
+            <div class="case-content">
+              <h3>企业官网</h3>
+              <p>适合公司介绍、业务展示、案例沉淀、品牌背书和客户留资入口。</p>
+            </div>
+          </article>
 
-          <div class="panel case-panel">
-            <div class="case-media" style="background:
-              radial-gradient(circle at 16% 18%, rgba(34,211,238,.28), transparent 22%),
-              radial-gradient(circle at 82% 18%, rgba(245,196,81,.22), transparent 20%),
-              linear-gradient(135deg, #0B1020 0%, #111827 48%, #374151 100%);">
-              <div class="case-screen" style="inset:22px 18px 82px;"></div>
-              <div class="case-phone" style="right:18px;bottom:18px;width:88px;height:152px;">
-                <div class="case-phone-inner">
-                  <div class="case-phone-line" style="width:86%"></div>
-                  <div class="case-phone-line" style="width:62%"></div>
-                  <div class="case-phone-line" style="width:92%"></div>
-                  <div class="case-phone-line" style="width:70%"></div>
-                  <div class="case-phone-cta"></div>
+          <article class="case-card">
+            <div class="case-mockup case-event">
+              <div class="mock-window">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-line" style="width:42%; background:rgba(249,115,22,.32);"></div>
+                  <div class="mock-line" style="width:82%; height:14px; background:rgba(15,23,42,.76);"></div>
+                  <div class="mock-line" style="width:58%;"></div>
+                  <div class="mock-form">
+                    <div class="mock-input"></div>
+                    <div class="mock-input"></div>
+                    <div class="mock-button" style="width:100%; height:28px;"></div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="case-top"><span class="case-chip">Product Showcase</span></div>
-            <h3>产品展示页</h3>
-            <p>适合卖点、参数、图片和询盘表单并列呈现，提升产品咨询效率。</p>
-          </div>
+            <div class="case-content">
+              <h3>活动报名页</h3>
+              <p>适合课程报名、活动预约、咨询收集和短周期推广转化。</p>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-mockup case-product">
+              <div class="mock-window">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-line" style="width:36%; background:rgba(139,92,246,.30);"></div>
+                  <div class="mock-line" style="width:74%; height:14px; background:rgba(15,23,42,.76);"></div>
+                  <div class="mock-product-grid">
+                    <div class="mock-product"></div>
+                    <div class="mock-product"></div>
+                    <div class="mock-product"></div>
+                    <div class="mock-product"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="case-content">
+              <h3>产品展示页</h3>
+              <p>适合卖点呈现、参数说明、图片展示、产品介绍和询盘收集。</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
